@@ -1,0 +1,28 @@
+{
+  "case_id": "nist-ai-rmf-executive",
+  "document_id": "nist-ai-100-1",
+  "task": "executive",
+  "reference_points": [
+    "AI Risk Management Framework (AI RMF) is a voluntary framework for managing AI risks",
+    "Developed by the National Institute of Standards and Technology (NIST)",
+    "Framework is intended for organizations designing, developing, deploying, or using AI systems",
+    "AI RMF consists of two parts: foundational information and four core functions",
+    "The four core functions are Govern, Map, Measure, and Manage",
+    "Govern function establishes organizational AI risk management processes and structures",
+    "Map function identifies and categorizes AI risks in context",
+    "Measure function analyzes and assesses AI risks quantitatively and qualitatively",
+    "Manage function addresses AI risks through prioritization and response strategies",
+    "Framework addresses risks to individuals, organizations, and society",
+    "Trustworthy AI characteristics include valid, reliable, safe, secure, accountable, transparent, explainable, privacy-enhanced, and fair",
+    "Framework is intended to be law and regulation agnostic",
+    "AI actors span the full AI lifecycle from design to deployment and use",
+    "Third-party risks and supply chain considerations are addressed",
+    "Socio-technical approach recognizes AI systems do not operate in isolation"
+  ],
+  "human_review": {
+    "faithful": null,
+    "major_omission": null,
+    "misleading": null,
+    "notes": ""
+  }
+}

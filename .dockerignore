@@ -1,0 +1,14 @@
+.git
+.venv
+__pycache__
+*.pyc
+.env
+.env.local
+.DS_Store
+.ruff_cache
+.pytest_cache
+data/
+evals/results/
+*.log
+.temp_wiki_content/
+mcp-server.log

@@ -1,0 +1,9 @@
+chunking:
+  strategy: structure_aware
+  chunk_size: 1200
+  overlap: 150
+
+summarization:
+  summary_type: executive
+  temperature: 0.3
+  max_tokens: 2048

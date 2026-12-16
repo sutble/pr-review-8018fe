@@ -1,0 +1,13 @@
+{
+  "name": "nist-chunking-comparison",
+  "document_id": "nist-ai-100-1",
+  "file_path": "data/documents/nist-ai-100-1.pdf",
+  "configs": [
+    {"strategy": "fixed", "chunk_size": 800, "overlap": 100},
+    {"strategy": "fixed", "chunk_size": 1200, "overlap": 150},
+    {"strategy": "fixed", "chunk_size": 2000, "overlap": 200},
+    {"strategy": "structure_aware", "chunk_size": 800, "overlap": 100},
+    {"strategy": "structure_aware", "chunk_size": 1200, "overlap": 150},
+    {"strategy": "structure_aware", "chunk_size": 2000, "overlap": 200}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "case_id": "nist-ai-rmf-technical",
+  "document_id": "nist-ai-100-1",
+  "task": "technical",
+  "reference_points": [
+    "AI RMF core is organized into functions, categories, and subcategories",
+    "Govern function has six categories (GV-1 through GV-6)",
+    "Map function has five categories covering context, requirements, and third-party considerations",
+    "Measure function covers metrics, methods, and approaches for analyzing AI risks",
+    "Manage function addresses risk treatment and continuous monitoring",
+    "Framework promotes iterative and continuous risk management throughout the AI lifecycle",
+    "Bias in AI systems can be computational, statistical, systemic, or human-cognitive",
+    "AI system impacts can be direct, indirect, or cumulative",
+    "Pre-deployment testing and post-deployment monitoring are distinct risk management activities",
+    "Framework supports alignment with existing organizational risk management practices"
+  ],
+  "human_review": {
+    "faithful": null,
+    "major_omission": null,
+    "misleading": null,
+    "notes": ""
+  }
+}
