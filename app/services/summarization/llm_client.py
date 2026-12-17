@@ -1,6 +1,7 @@
+import threading
 import time
 from abc import ABC, abstractmethod
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from openai import OpenAI
 
@@ -21,11 +22,13 @@ class LLMUsage:
     output_tokens: int = 0
     latency_ms: int = 0
     calls: int = 0
+    _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
     def add(self, response: LLMResponse) -> None:
-        self.input_tokens += response.input_tokens
-        self.output_tokens += response.output_tokens
-        self.latency_ms += response.latency_ms
+        with self._lock:
+            self.input_tokens += response.input_tokens
+            self.output_tokens += response.output_tokens
+            self.latency_ms += response.latency_ms
         self.calls += 1
 
 

@@ -1,6 +1,10 @@
+import logging
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from app.services.chunking.models import Chunk, ChunkingResult
 from app.services.summarization.llm_client import LLMClient, LLMUsage
+
+logger = logging.getLogger(__name__)
 from app.services.summarization.models import (
     ChunkSummary,
     SectionSummary,
@@ -50,28 +54,43 @@ class SummarizationPipeline:
         )
 
     def _map_chunks(self, chunks: list[Chunk], usage: LLMUsage) -> list[ChunkSummary]:
-        summaries = []
-        for chunk in chunks:
-            user_prompt = CHUNK_SUMMARY_USER.format(
-                section=chunk.section or "General",
-                page_start=chunk.page_start,
-                page_end=chunk.page_end,
-                text=chunk.text,
-            )
-            response = self.llm.complete(
-                CHUNK_SUMMARY_SYSTEM, user_prompt, self.temperature, self.max_tokens
-            )
-            usage.add(response)
+        with ThreadPoolExecutor() as executor:
+            futures = {
+                executor.submit(self._summarize_single_chunk, chunk, usage): chunk
+                for chunk in chunks
+            }
 
-            summaries.append(ChunkSummary(
-                chunk_id=chunk.chunk_id,
-                section=chunk.section,
-                summary=response.text,
-                input_tokens=response.input_tokens,
-                output_tokens=response.output_tokens,
-                latency_ms=response.latency_ms,
-            ))
+            summaries = []
+            for future in as_completed(futures):
+                try:
+                    result = future.result()
+                    if result:
+                        summaries.append(result)
+                except Exception as e:
+                    logger.warning("Chunk summarization failed: %s", e)
+
         return summaries
+
+    def _summarize_single_chunk(self, chunk: Chunk, usage: LLMUsage) -> ChunkSummary:
+        user_prompt = CHUNK_SUMMARY_USER.format(
+            section=chunk.section or "General",
+            page_start=chunk.page_start,
+            page_end=chunk.page_end,
+            text=chunk.text,
+        )
+        response = self.llm.complete(
+            CHUNK_SUMMARY_SYSTEM, user_prompt, self.temperature, self.max_tokens
+        )
+        usage.add(response)
+
+        return ChunkSummary(
+            chunk_id=chunk.chunk_id,
+            section=chunk.section,
+            summary=response.text,
+            input_tokens=response.input_tokens,
+            output_tokens=response.output_tokens,
+            latency_ms=response.latency_ms,
+        )
 
     def _reduce_sections(
         self, chunk_summaries: list[ChunkSummary], usage: LLMUsage
